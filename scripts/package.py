@@ -110,7 +110,7 @@ pkg = {
                     {"type": "text", "staticData": [{"fiscal_year": 2022, "v": 2206436, "label": "2022: 2.2 million"}],
                      "x": "fiscal_year", "y": "v", "text": "label", "dx": -8, "dy": -4, "textAnchor": "end"},
                     {"type": "text", "staticData": [{"fiscal_year": 2026, "v": 98705, "label": "2026: 99,000"}],
-                     "x": "fiscal_year", "y": "v", "text": "label", "dx": 0, "dy": -14, "textAnchor": "end"},
+                     "x": "fiscal_year", "y": "v", "text": "label", "dx": -10, "dy": -8, "textAnchor": "end"},
                     {"type": "text", "staticData": [{"fiscal_year": 1968, "v": 96641, "label": "1968: 97,000"}],
                      "x": "fiscal_year", "y": "v", "text": "label", "dx": 0, "dy": -14, "textAnchor": "middle"},
                 ],

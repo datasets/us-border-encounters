@@ -1,0 +1,45 @@
+# Reads CBP's Southwest Land Border Encounters page for new monthly files, rebuilds data/*.csv and commits.
+# CBP posts each month's figures mid-month under a new file name, so this runs on the 20th (05:23 UTC).
+# The fetch fails loudly on any HTTP error or a file that is not the expected CSV; the build fails if the
+# shape changes; the data gate (datasets/datapressr) blocks a shrunk or broken file. When the data changed it
+# commits to main and opens an issue for an agent to update the figures quoted in the README and the charts.
+name: update
+on:
+  schedule:
+    - cron: "23 5 20 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch new CBP files
+        run: python3 scripts/fetch.py
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/ && git diff --quiet -- archive/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Rebuild from new CBP encounters data"
+          git push origin HEAD:main
+          if git diff --quiet HEAD~1 -- data/; then exit 0; fi
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "us-border-encounters refreshed on $(date -u +%F): update the quoted figures" --body "CBP published new encounters data; the data gate passed and it is on main. For an agent (no human review needed): update README.md (lede, What stands out), the datapackage.json description and the two view titles, descriptions and labels (scripts/package.py, then python3 scripts/package.py), and fact-check any changed headline number against data/. When a new fiscal year completes (October data), the annual chart's 2026 dot and label need moving. Diff: $(cat /tmp/stat.txt)"

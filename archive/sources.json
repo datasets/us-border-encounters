@@ -1,0 +1,44 @@
+[
+  {
+    "name": "sbo-encounters-fy19-fy22.csv",
+    "url": "https://www.cbp.gov/sites/default/files/assets/documents/2022-Oct/sbo-encounters-fy19-fy22.csv",
+    "release": "2022-10",
+    "sha256": "eedf60aad15ef7b274350df76037dc0540807c0199cecac17cfb46509c1c5667"
+  },
+  {
+    "name": "sbo-encounters-fy20-fy23.csv",
+    "url": "https://www.cbp.gov/sites/default/files/assets/documents/2023-Oct/sbo-encounters-fy20-fy23.csv",
+    "release": "2023-10",
+    "sha256": "c6721fe0fbbbb531370ceec889fb728cd9badb33d7e1083692aef658bd4eaeb1"
+  },
+  {
+    "name": "sbo-encounters-fy21-fy24.csv",
+    "url": "https://www.cbp.gov/sites/default/files/2024-10/sbo-encounters-fy21-fy24.csv",
+    "release": "2024-10",
+    "sha256": "ef9a0628140253b15689b245a603091040b267d0fdb9111d5f4c64c9a362112b"
+  },
+  {
+    "name": "sbo-encounters-fy22-fy25.csv",
+    "url": "https://www.cbp.gov/sites/default/files/2025-11/sbo-encounters-fy22-fy25.csv",
+    "release": "2025-11",
+    "sha256": "ff671f6323ad5d412abc922cf6d3ea5d6776d06867bcced1f547715d9942bb12"
+  },
+  {
+    "name": "sbo-encounters-fy23-fy26-sep.csv",
+    "url": "https://www.cbp.gov/sites/default/files/2026-10/sbo-encounters-fy23-fy26-sep.csv",
+    "release": "2026-10",
+    "sha256": "0e0b2b2ab43e0778f4ad44a0fd6fd021bda48c78059d20ab4e74be6d01b6fe2c"
+  },
+  {
+    "name": "sbo-encounters-fy24-fy27-oct.csv",
+    "url": "https://www.cbp.gov/sites/default/files/2026-11/sbo-encounters-fy24-fy27-oct.csv",
+    "release": "2026-11",
+    "sha256": "5df2ea72938e1934381fb795be31db03a69ec26a3036134214e5a62dc5651e7d"
+  },
+  {
+    "name": "sbo-encounters-fy24-fy27-nov.csv",
+    "url": "https://www.cbp.gov/sites/default/files/2026-12/sbo-encounters-fy24-fy27-nov.csv",
+    "release": "2026-12",
+    "sha256": "fb4f7b3de0ec781ca6bae663d18f0087b0a4a7343519e35efb133fdada59939b"
+  }
+]

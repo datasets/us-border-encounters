@@ -12,8 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
 PAGE = "https://www.cbp.gov/document/stats/southwest-land-border-encounters"
 BASE = "https://www.cbp.gov"
-# CBP's CDN refuses requests without a browser user agent.
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
 HEADER = "Fiscal Year,Month Grouping,Month (abbv),Component,Demographic,Citizenship Grouping,Title of Authority,Encounter Type,Encounter Count"
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
